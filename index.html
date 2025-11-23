@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="auth-view" class="auth-wrapper">
+        <div class="auth-content">
+            <h1 class="logo-text">SocialConnect</h1>
+            
+            <div id="login-box" class="auth-card">
+                <h3 style="margin-bottom: 15px;">Log Into SocialConnect</h3>
+                <input type="email" id="login-email" class="auth-input" placeholder="Email address">
+                <input type="password" id="login-pass" class="auth-input" placeholder="Password">
+                <button class="btn-login" onclick="login()">Log In</button>
+                <a href="#" style="display:block; margin-top:15px; font-size:14px;">Forgotten password?</a>
+                
+                <div class="divider-line"></div>
+                
+                <button class="btn-new" onclick="showSignup()">Create New Account</button>
+            </div>
+
+            <div id="signup-box" class="auth-card hidden">
+                <h2 style="margin-bottom: 10px;">Sign Up</h2>
+                <p style="margin-bottom: 15px; color: var(--text-light);">It's quick and easy.</p>
+                <input type="text" id="signup-name" class="auth-input" placeholder="Full Name">
+                <input type="email" id="signup-email" class="auth-input" placeholder="Email address">
+                <input type="password" id="signup-pass" class="auth-input" placeholder="New Password">
+                <button class="btn-new" style="width: 60%; margin: 10px auto;" onclick="signup()">Sign Up</button>
+                <p style="margin-top: 15px; cursor: pointer; color: var(--primary);" onclick="showLogin()">Already have an account?</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-view" class="hidden">
+        
+        <header>
+            <div class="nav-left">
+                <i class="fab fa-facebook nav-logo-icon"></i>
+                <div style="margin-left: 10px; font-weight:bold; font-size:20px; color:var(--primary);">SocialConnect</div>
+            </div>
+            <div class="nav-center">
+                <div class="nav-tab active"><i class="fas fa-home"></i></div>
+                <div class="nav-tab"><i class="fas fa-tv"></i></div>
+                <div class="nav-tab"><i class="fas fa-store"></i></div>
+                <div class="nav-tab"><i class="fas fa-users"></i></div>
+            </div>
+            <div class="nav-right">
+                <div class="circle-icon" id="header-avatar" style="font-weight: bold;">U</div>
+                <button class="circle-icon" onclick="toggleTheme()"><i id="theme-icon" class="fas fa-moon"></i></button>
+                <button class="circle-icon" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </header>
+
+        <div class="app-grid">
+            
+            <div class="sidebar-left">
+                <div class="menu-item">
+                    <div class="circle-icon" style="width:32px; height:32px; background:var(--primary); color:white;"><i class="fas fa-user"></i></div>
+                    <span id="sidebar-name">User Name</span>
+                </div>
+                <div class="menu-item"><i class="fas fa-user-friends menu-icon"></i> Friends</div>
+                <div class="menu-item"><i class="fas fa-clock menu-icon"></i> Memories</div>
+                <div class="menu-item"><i class="fas fa-bookmark menu-icon"></i> Saved</div>
+                <div class="menu-item"><i class="fas fa-users menu-icon"></i> Groups</div>
+                <div class="menu-item"><i class="fas fa-store menu-icon"></i> Marketplace</div>
+                <div class="menu-item"><i class="fas fa-video menu-icon"></i> Watch</div>
+                <div class="divider-line"></div>
+            </div>
+
+            <div class="feed-area">
+
+                <div class="create-box">
+                    <div class="create-top">
+                        <div class="avatar-circle"><i class="fas fa-user"></i></div>
+                        <input type="text" class="post-input" id="post-text" placeholder="What's on your mind?">
+                    </div>
+                    <div style="margin: 10px 0;">
+                        <input type="text" id="post-img" class="auth-input" style="margin:0; padding:8px; font-size:14px; background:var(--bg);" placeholder="Image URL (Optional)">
+                    </div>
+                    <button class="btn-login" style="padding: 8px; font-size: 16px;" onclick="createPost()">Post</button>
+                    
+                    <div class="create-bot">
+                        <div class="action-pill" style="color: #F02849;"><i class="fas fa-video"></i> Live Video</div>
+                        <div class="action-pill" style="color: #45BD62;"><i class="fas fa-images"></i> Photo/Video</div>
+                        <div class="action-pill" style="color: #F7B928;"><i class="far fa-smile"></i> Feeling</div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <input type="text" id="feed-search" class="search-feed" placeholder="Search posts..." onkeyup="renderFeed()">
+                    <select id="sort-select" class="sort-feed" onchange="renderFeed()">
+                        <option value="latest">Latest</option>
+                        <option value="oldest">Oldest</option>
+                        <option value="liked">Popular</option>
+                    </select>
+                </div>
+                <div id="feed"></div>
+
+            </div>
+
+            <div class="sidebar-right">
+                <h4 style="color: var(--text-light); margin-bottom: 10px;">Contacts</h4>
+                <div class="contact-item"><div class="contact-pic"><div class="online-dot"></div></div>Qasim</div>
+                <div class="contact-item"><div class="contact-pic"><div class="online-dot"></div></div>Irtiza </div>
+                <div class="contact-item"><div class="contact-pic"><div class="online-dot"></div></div>Sarah</div>
+                 <div class="contact-item"><div class="contact-pic"><div class="online-dot"></div></div>Zoya</div>
+                
+        
+            </div>
+
+        </div>
+    </div>
+
+    <div id="edit-modal" class="modal-bg hidden">
+        <div class="modal">
+            <h3 style="border-bottom: 1px solid var(--divider); padding-bottom: 10px; text-align: center; margin-bottom: 15px;">Edit Post</h3>
+            <textarea id="edit-text" class="auth-input" style="height:100px; resize:none;"></textarea>
+            <input type="text" id="edit-img" class="auth-input" placeholder="Image URL">
+            <button class="btn-login" onclick="saveEdit()">Save Changes</button>
+            <button onclick="closeModal()" style="width:100%; padding:10px; background:transparent; color:var(--primary); margin-top:5px;">Cancel</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
